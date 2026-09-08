@@ -1,0 +1,25 @@
+{
+  "name": "rsflowhub-javascript-examples",
+  "version": "1.0.0",
+  "description": "Official JavaScript / Node.js examples for RSFlowHub AI APIs",
+  "main": "rsflowhub-client.js",
+  "scripts": {
+    "quickstart": "node 01_quickstart.js",
+    "chat": "node 02_chat_completion.js",
+    "content": "node 03_content_generation.js",
+    "sentiment": "node 04_sentiment_analysis.js",
+    "search-parser": "node 05_ecommerce_search_parser.js",
+    "moderator": "node 06_social_comment_moderator.js"
+  },
+  "keywords": [
+    "rsflowhub",
+    "ai-api",
+    "rest-api",
+    "llm",
+    "sentiment-analysis",
+    "translation",
+    "chat-api"
+  ],
+  "author": "RSFlowHub Team",
+  "license": "MIT"
+}

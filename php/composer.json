@@ -1,0 +1,16 @@
+{
+    "name": "rsflowhub/examples",
+    "description": "Official PHP 8.x examples and client SDK wrapper for RSFlowHub AI APIs",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "RSFlowHub\\": "src/"
+        }
+    },
+    "license": "MIT"
+}

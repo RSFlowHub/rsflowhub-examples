@@ -1,0 +1,10 @@
+{
+    "name": "rsflowhub/content-moderation-and-pii-scrubber",
+    "description": "Scrub personal PII and moderate toxic content before database insertion using RSFlowHub",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "license": "MIT"
+}

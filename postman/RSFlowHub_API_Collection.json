@@ -1,0 +1,469 @@
+{
+  "info": {
+    "_postman_id": "8b9a1c2d-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
+    "name": "RSFlowHub AI APIs",
+    "description": "Complete collection of all 28+ ready-to-use Developer AI APIs on RSFlowHub.\nOfficial Docs: https://rsflowhub.com/docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-API-Key", "type": "string" },
+      { "key": "value", "value": "{{apiKey}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Conversational AI",
+      "item": [
+        {
+          "name": "Chat Completion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is the difference between synchronous and asynchronous architectures?\",\n  \"system_prompt\": \"You are a senior systems architect.\",\n  \"safe_mode\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/chat", "host": ["{{baseUrl}}"], "path": ["ai", "chat"] }
+          }
+        },
+        {
+          "name": "Create Support Chatbot",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Customer Support Assistant\",\n  \"mode\": \"support\",\n  \"description\": \"Assists customers with billing, order tracking, and account questions.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/chatbots", "host": ["{{baseUrl}}"], "path": ["chatbots"] }
+          }
+        },
+        {
+          "name": "Send Message to Chatbot",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How can I reset my password?\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/chatbots/1/messages", "host": ["{{baseUrl}}"], "path": ["chatbots", "1", "messages"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Text & Language NLP",
+      "item": [
+        {
+          "name": "Multilingual Translation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Welcome to RSFlowHub. High performance developer AI APIs.\",\n  \"target_languages\": [\"Spanish\", \"German\", \"French\", \"Japanese\"],\n  \"tone\": \"professional\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/translation", "host": ["{{baseUrl}}"], "path": ["ai", "translation"] }
+          }
+        },
+        {
+          "name": "Intent Detection",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"I want to cancel my subscription on web and talk to the billing team.\",\n  \"intent_types\": [\"billing_support\", \"subscription_cancel\"],\n  \"intent_entities\": {\n    \"subscription_cancel\": [\"channel\"]\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/intent-detection", "host": ["{{baseUrl}}"], "path": ["ai", "intent-detection"] }
+          }
+        },
+        {
+          "name": "Sentiment Analysis",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"The API response time is blazing fast, but docs lack Go samples.\",\n  \"aspects\": [\"performance\", \"documentation\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/sentiment-analysis", "host": ["{{baseUrl}}"], "path": ["ai", "sentiment-analysis"] }
+          }
+        },
+        {
+          "name": "Text Summarization",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"RSFlowHub bridges developer applications with large language models seamlessly through ready-to-use microservice endpoints. Developers avoid model fine-tuning, prompt drift, token pricing math, and rate limits.\",\n  \"length\": \"short\",\n  \"format\": \"bullet_points\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/text-summarize", "host": ["{{baseUrl}}"], "path": ["ai", "text-summarize"] }
+          }
+        },
+        {
+          "name": "Grammar Fix",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"He dont know what are the requirements for setup.\",\n  \"tone\": \"professional\",\n  \"dialect\": \"US\",\n  \"return_explanations\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/grammar-fix", "host": ["{{baseUrl}}"], "path": ["ai", "grammar-fix"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Safety & Moderation",
+      "item": [
+        {
+          "name": "PII Redaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Customer Robert Miles can be reached at robert.miles@company.com or +1-555-019-2834. SSN: 000-12-3456.\",\n  \"redact_types\": [\"names\", \"emails\", \"phones\", \"ssn\"],\n  \"return_entities\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/pii-redaction", "host": ["{{baseUrl}}"], "path": ["ai", "pii-redaction"] }
+          }
+        },
+        {
+          "name": "Spam Detection",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"WIN $1,000 AMAZON GIFT CARD NOW! Click http://bit.ly/scam-claim immediately!\",\n  \"content_type\": \"comment\",\n  \"strictness\": \"high\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/spam-detection", "host": ["{{baseUrl}}"], "path": ["ai", "spam-detection"] }
+          }
+        },
+        {
+          "name": "Comment Moderation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Buy cheap followers at http://fakefollowers.com ! Fast delivery!\",\n  \"platform\": \"YouTube\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/comment-moderate", "host": ["{{baseUrl}}"], "path": ["ai", "comment-moderate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Data Extraction & Search",
+      "item": [
+        {
+          "name": "Structured JSON Extractor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Invoice #9021 for Acme Inc. Total amount $450.00 due on 2026-09-30. Includes 3 Developer licenses.\",\n  \"schema\": {\n    \"invoice_number\": \"string\",\n    \"client\": \"string\",\n    \"total\": \"number\",\n    \"due_date\": \"YYYY-MM-DD\"\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/json-extractor", "host": ["{{baseUrl}}"], "path": ["ai", "json-extractor"] }
+          }
+        },
+        {
+          "name": "Search Query Parse",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"wireless mechanical keyboard under $100 with red switches\",\n  \"schema\": {\n    \"category\": {\"type\": \"string\"},\n    \"connectivity\": {\"type\": \"string\"},\n    \"max_price\": {\"type\": \"number\"},\n    \"switch_type\": {\"type\": \"string\"}\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/search-query-parse", "host": ["{{baseUrl}}"], "path": ["ai", "search-query-parse"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Social Media & Comments",
+      "item": [
+        {
+          "name": "Comment Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Do you ship to Mumbai? I would love to order this today!\",\n  \"platform\": \"Instagram\",\n  \"business_context\": \"Artisanal shop delivering worldwide.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/comment-analyze", "host": ["{{baseUrl}}"], "path": ["ai", "comment-analyze"] }
+          }
+        },
+        {
+          "name": "Comment Reply Generator",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"Does this keyboard support hot-swappable switches?\",\n  \"business_name\": \"KeyStudio\",\n  \"platform\": \"Instagram\",\n  \"tone\": \"friendly\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/comment-reply", "host": ["{{baseUrl}}"], "path": ["ai", "comment-reply"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Email Automation",
+      "item": [
+        {
+          "name": "Email Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Invoice error\",\n  \"email_content\": \"I was double charged on my invoice. Fix this immediately.\",\n  \"allowed_categories\": [\"billing\", \"support\", \"sales\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/email-analyze", "host": ["{{baseUrl}}"], "path": ["ai", "email-analyze"] }
+          }
+        },
+        {
+          "name": "Email Reply Generator",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_text\": \"I want to refund my subscription.\",\n  \"sender_name\": \"John Doe\",\n  \"recipient_name\": \"Support Team\",\n  \"tone\": \"professional\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/email-reply", "host": ["{{baseUrl}}"], "path": ["ai", "email-reply"] }
+          }
+        },
+        {
+          "name": "Email Workflow",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject\": \"Cancel subscription\",\n  \"email_content\": \"I would like to cancel my plan from next month.\",\n  \"allowed_actions\": [\"reply\", \"forward\", \"archive\"],\n  \"allowed_departments\": [\"billing\", \"support\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/email-workflow", "host": ["{{baseUrl}}"], "path": ["ai", "email-workflow"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Customer Experience & Reviews",
+      "item": [
+        {
+          "name": "Review Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review\": \"The food was delicious, but slightly overpriced.\",\n  \"rating\": 4,\n  \"context\": \"Italian restaurant\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/review-analyze", "host": ["{{baseUrl}}"], "path": ["ai", "review-analyze"] }
+          }
+        },
+        {
+          "name": "Review Summary",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviews\": [\n    \"I love this UX, best app ever!\",\n    \"Crashes on startup sometimes.\",\n    \"Subscription is too high.\"\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/review-summary", "host": ["{{baseUrl}}"], "path": ["ai", "review-summary"] }
+          }
+        },
+        {
+          "name": "Review Reply Generator",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"review\": \"Product broke after 2 hours. Very disappointed.\",\n  \"rating\": 1,\n  \"business_name\": \"TechGadgets\",\n  \"tone\": \"empathetic\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/review-reply", "host": ["{{baseUrl}}"], "path": ["ai", "review-reply"] }
+          }
+        },
+        {
+          "name": "Review Insights",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviews\": [\n    {\"text\": \"Software is great but lacks SSO.\", \"rating\": 3},\n    {\"text\": \"Billing throws 500 errors.\", \"rating\": 2}\n  ],\n  \"context\": \"B2B SaaS project management\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/review-insights", "host": ["{{baseUrl}}"], "path": ["ai", "review-insights"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Customer Support & Tickets",
+      "item": [
+        {
+          "name": "Ticket Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"I cannot log in to my account even after password reset.\",\n  \"subject\": \"Login failure\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/ticket-analyze", "host": ["{{baseUrl}}"], "path": ["ai", "ticket-analyze"] }
+          }
+        },
+        {
+          "name": "Ticket Reply Generator",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"My payment went through but plan is still inactive.\",\n  \"customer_name\": \"John Doe\",\n  \"business_name\": \"RSFlowHub Support\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/ticket-reply", "host": ["{{baseUrl}}"], "path": ["ai", "ticket-reply"] }
+          }
+        },
+        {
+          "name": "Ticket Workflow",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket\": \"Double charge on credit card for invoice #INV-4921.\",\n  \"subject\": \"Double Charge\",\n  \"available_departments\": [\"billing\", \"support\", \"sales\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/ticket-workflow", "host": ["{{baseUrl}}"], "path": ["ai", "ticket-workflow"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Content & Vision",
+      "item": [
+        {
+          "name": "Content Generation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Write an announcement for our new AI platform on LinkedIn.\",\n  \"tone\": \"professional\",\n  \"format\": \"linkedin_post\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/content-generation", "host": ["{{baseUrl}}"], "path": ["ai", "content-generation"] }
+          }
+        },
+        {
+          "name": "Image Generation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"A futuristic city skyline at sunset, cyberpunk style, 8k resolution.\",\n  \"size\": \"1024x1024\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/image-generation", "host": ["{{baseUrl}}"], "path": ["ai", "image-generation"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. FAQ & Knowledge Base (RAG)",
+      "item": [
+        {
+          "name": "Create FAQ Collection",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Support FAQs\",\n  \"faqs\": [\n    {\"id\": \"faq_1\", \"question\": \"How do I change my password?\", \"answer\": \"Go to settings and click security.\"}\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/faq-collections", "host": ["{{baseUrl}}"], "path": ["ai", "faq-collections"] }
+          }
+        },
+        {
+          "name": "Match FAQ Query",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"collection_id\": 1,\n  \"query\": \"how to update passcode?\",\n  \"min_confidence\": 0.4,\n  \"top_n\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/ai/faq-match", "host": ["{{baseUrl}}"], "path": ["ai", "faq-match"] }
+          }
+        },
+        {
+          "name": "Create Knowledge Base",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Platform Documentation\",\n  \"description\": \"API guides and architectural specifications.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/knowledge-bases", "host": ["{{baseUrl}}"], "path": ["knowledge-bases"] }
+          }
+        },
+        {
+          "name": "Ask Knowledge Base (RAG)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the policy for processing contract refunds?\",\n  \"max_context_items\": 3\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/knowledge-bases/1/ask", "host": ["{{baseUrl}}"], "path": ["knowledge-bases", "1", "ask"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Account & Usage",
+      "item": [
+        {
+          "name": "Get Account Usage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/account/usage", "host": ["{{baseUrl}}"], "path": ["account", "usage"] }
+          }
+        },
+        {
+          "name": "Get Usage Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/account/usage-summary", "host": ["{{baseUrl}}"], "path": ["account", "usage-summary"] }
+          }
+        },
+        {
+          "name": "Get Current API Key Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/account/api-key/current", "host": ["{{baseUrl}}"], "path": ["account", "api-key", "current"] }
+          }
+        }
+      ]
+    }
+  ]
+}

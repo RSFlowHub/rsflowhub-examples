@@ -1,0 +1,10 @@
+{
+  "name": "ecommerce-search-and-filter",
+  "version": "1.0.0",
+  "description": "Convert conversational search queries into structured database filters using RSFlowHub",
+  "main": "parse_search.js",
+  "scripts": {
+    "start": "node parse_search.js"
+  },
+  "license": "MIT"
+}
